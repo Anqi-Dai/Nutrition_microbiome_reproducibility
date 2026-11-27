@@ -49,6 +49,14 @@ fit_sugar_density_binarized <- coxph(
   Surv(OStime_30, OSevent) ~ SugarCal_cat_high * day_exposed + source_and_gvhdppx + intensity,
   data = df_main |> filter(OStime_30 > 0))
 
+# The sugar-group main effect of this model (SugarCal_cat_highBelow-median) is the
+# hazard ratio quoted in the published Fig. 3a legend. Because the model carries the
+# sugar x antibiotic interaction, this term compares the two sugar groups at zero days
+# of antibiotic exposure, not with antibiotic exposure left out as the legend words it.
+# On the released (corrected) diet table it is HR 0.59 (95% CI 0.15-2.32), P = 0.4,
+# matching Supplementary Table 4. The legend's 0.72 (0.18-2.85), P = 0.6, is the same
+# term fitted before the diet table's nutrient correction, and was not updated.
+
 # ---------------------------------------------------------------------------
 # Forests: per-group HR for abx exposure. The reference group's slope is
 # `day_exposed`; the other group's slope is `day_exposed` + the interaction term,
@@ -95,6 +103,13 @@ message("F3 check: sugar day_exposed HR = ",
         round(sugar_tab$estimate[sugar_tab$term == "day_exposed"], 2),
         "; cluster day_exposed HR = ",
         round(cluster_tab$estimate[cluster_tab$term == "day_exposed"], 2))
+
+# Print the sugar-group term described above, so the corrected Fig. 3a legend value
+# can be read straight off a run.
+sugar_main <- sugar_tab |> filter(term == "SugarCal_cat_highBelow-median")
+stopifnot(nrow(sugar_main) == 1)
+message(sprintf("F3a legend term (below vs above median sugar, zero abx days): HR %.2f (%.2f-%.2f), P = %.2f",
+                sugar_main$estimate, sugar_main$conf.low, sugar_main$conf.high, sugar_main$p.value))
 
 # ---------------------------------------------------------------------------
 # E6c / E6d scatters (Spearman), sugar amount and density vs total calories

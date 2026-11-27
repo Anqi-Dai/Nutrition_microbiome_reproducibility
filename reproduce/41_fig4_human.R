@@ -5,6 +5,11 @@
 #        R63_Enterococcus_asv1_outcome.Rmd), plot-only from the cached 40 table:
 #        the abx * Sweets term stands out as the one credible interval clear of zero
 #
+# Species note: the published Fig. 4 title names E. faecalis for humans and mice. The
+# human panel (F4b) models E. faecium, ASV 1, which BLAST assigns to Enterococcus
+# faecium at 100% identity (released_data/63_asv_blast_annotation.csv); E. faecalis is
+# the species in the mouse experiments. "Enterococcus" is accurate for both.
+#
 # F4a is deterministic (Spearman); the shared correlation step lives in the helper
 # (genus_diversity_spearman) so 42's E7b reuses it. F4b reads the cached fixef
 # table from 40.
