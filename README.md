@@ -18,8 +18,9 @@ The companion data deposit is on Zenodo: [**10.5281/zenodo.14538105**](https://d
 6.  [Running QIIME 2 through Docker](#running-qiime-2-through-docker)
 7.  [Regenerating the TaxUMAP embedding](#regenerating-the-taxumap-embedding)
 8.  [Citation](#citation)
-9.  [License](#license)
-10. [Acknowledgements](#acknowledgements)
+9.  [Contact](#contact)
+10. [License](#license)
+11. [Acknowledgements](#acknowledgements)
 
 ------------------------------------------------------------------------
 
@@ -385,6 +386,13 @@ Two related DOIs, which are *not* interchangeable:
 |------------------------------|------------------------------------------|
 | [10.5281/zenodo.21290618](https://doi.org/10.5281/zenodo.21290618) | **Software (all versions)** — the *concept* DOI. It always resolves to the latest release. **Cite this one.** |
 | [10.5281/zenodo.14538105](https://doi.org/10.5281/zenodo.14538105) | **Data (all versions)** — the companion Supplementary Data deposit's *concept* DOI. **Cite this one.** |
+
+------------------------------------------------------------------------
+
+## Contact
+
+Questions about the code or about reproducing a panel: open an issue on this
+repository, or email Anqi "Angel" Dai at anqi.dai5+repro [at] gmail [dot] com.
 
 ------------------------------------------------------------------------
 
